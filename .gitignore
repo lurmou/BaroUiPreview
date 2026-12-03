@@ -1,0 +1,18 @@
+# Build artifacts
+bin/
+obj/
+**/bin/
+**/obj/
+*.pdb
+
+# Rendered preview output
+out/
+
+# IDE & OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

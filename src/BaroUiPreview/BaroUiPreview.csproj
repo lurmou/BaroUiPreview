@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>BaroUiPreview</AssemblyName>
+    <RootNamespace>BaroUiPreview</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <!-- Barotrauma ships System.Reflection.Metadata 9.0.0.0 alongside .NET 8 SDK 8.0.0.0 -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+
+    <BarotraumaDir Condition="'$(BarotraumaDir)' == '' and '$(BAROTRAUMA_DIR)' != ''">$(BAROTRAUMA_DIR)</BarotraumaDir>
+    <BarotraumaDir Condition="'$(BarotraumaDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\Barotrauma.dll')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\..'))</BarotraumaDir>
+    <BarotraumaDir Condition="'$(BarotraumaDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Barotrauma\Barotrauma.dll')">C:\Program Files (x86)\Steam\steamapps\common\Barotrauma</BarotraumaDir>
+    <BarotraumaDir Condition="'$(BarotraumaDir)' == '' and Exists('D:\SteamLibrary\steamapps\common\Barotrauma\Barotrauma.dll')">D:\SteamLibrary\steamapps\common\Barotrauma</BarotraumaDir>
+    <BarotraumaDir Condition="'$(BarotraumaDir)' == '' and Exists('E:\SteamLibrary\steamapps\common\Barotrauma\Barotrauma.dll')">E:\SteamLibrary\steamapps\common\Barotrauma</BarotraumaDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Barotrauma">
+      <HintPath>$(BarotraumaDir)\Barotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BarotraumaCore">
+      <HintPath>$(BarotraumaDir)\BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework.Windows.NetStandard">
+      <HintPath>$(BarotraumaDir)\MonoGame.Framework.Windows.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XNATypes">
+      <HintPath>$(BarotraumaDir)\XNATypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Farseer.NetStandard">
+      <HintPath>$(BarotraumaDir)\Farseer.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Lidgren.NetStandard">
+      <HintPath>$(BarotraumaDir)\Lidgren.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BarotraumaDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Barotrauma.dll binds to System.Collections.Immutable 9.0.0.0 shipped in BarotraumaDir -->
+    <Reference Include="System.Collections.Immutable">
+      <HintPath>$(BarotraumaDir)\System.Collections.Immutable.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
