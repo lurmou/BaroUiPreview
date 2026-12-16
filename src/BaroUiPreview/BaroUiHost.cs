@@ -374,10 +374,11 @@ namespace BaroUiPreview
             GraphicsDevice.SetRenderTarget(null);
 
             Rectangle crop = panel.Rect;
-            int x0 = Math.Max(0, crop.X - marginPx);
-            int y0 = Math.Max(0, crop.Y - marginPx);
-            int x1 = Math.Min(ScreenWidth, crop.Right + marginPx);
-            int y1 = Math.Min(ScreenHeight, crop.Bottom + marginPx);
+            int safeMargin = Math.Max(0, marginPx);
+            int x0 = Math.Clamp(crop.X - safeMargin, 0, Math.Max(0, ScreenWidth - 1));
+            int y0 = Math.Clamp(crop.Y - safeMargin, 0, Math.Max(0, ScreenHeight - 1));
+            int x1 = Math.Clamp(crop.Right + safeMargin, x0 + 1, ScreenWidth);
+            int y1 = Math.Clamp(crop.Bottom + safeMargin, y0 + 1, ScreenHeight);
             int cw = Math.Max(1, x1 - x0);
             int ch = Math.Max(1, y1 - y0);
 
