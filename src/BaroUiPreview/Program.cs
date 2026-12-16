@@ -37,6 +37,16 @@ namespace BaroUiPreview
             int width = int.TryParse(GetArg(args, "--width"), out int w) ? w : 1920;
             int height = int.TryParse(GetArg(args, "--height"), out int h) ? h : 1080;
             float hudScale = float.TryParse(GetArg(args, "--hud-scale"), System.Globalization.CultureInfo.InvariantCulture, out float s) ? s : 1.0f;
+            if (width <= 0 || height <= 0)
+            {
+                Console.Error.WriteLine($"[BaroUiPreview] Invalid screen dimensions: {width}x{height}. Both --width and --height must be positive.");
+                return 2;
+            }
+            if (float.IsNaN(hudScale) || float.IsInfinity(hudScale) || hudScale <= 0f)
+            {
+                Console.Error.WriteLine($"[BaroUiPreview] Invalid --hud-scale: {hudScale}. Must be a finite positive number.");
+                return 2;
+            }
             bool skipItems = Array.Exists(args, a => string.Equals(a, "--skip-items", StringComparison.OrdinalIgnoreCase));
 
             var searchDirs = new List<string>();
